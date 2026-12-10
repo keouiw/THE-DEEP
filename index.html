@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE DEEP | Aparri's Fishing Community</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: white;
+  overflow-x: hidden;
+  background: #087c9e;
+}
+
+:root {
+  --dive-angle: 0deg;
+  --diver-y: 58%;
+  --ocean-light: .8;
+}
+
+section {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 100px 12%;
+  overflow: hidden;
+}
+
+.content {
+  width: min(620px, 62%);
+  position: relative;
+  z-index: 5;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  opacity: .75;
+}
+
+h1 {
+  font-size: clamp(64px, 12vw, 145px);
+  line-height: .88;
+  letter-spacing: -7px;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(38px, 6vw, 76px);
+  line-height: .98;
+  letter-spacing: -3px;
+  margin-bottom: 25px;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 560px;
+  color: rgba(255,255,255,.88);
+  margin-bottom: 18px;
+}
+
+.small-note {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: .65;
+  margin-top: 30px;
+}
+
+.number {
+  font-size: 14px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+  opacity: .7;
+}
+
+.highlight { font-weight: bold; color: white; }
+
+/* TEXT REVEAL */
+
+.content.reveal-ready > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.content.reveal-ready.is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.content.is-visible > *:nth-child(1) { transition-delay: .05s; }
+.content.is-visible > *:nth-child(2) { transition-delay: .15s; }
+.content.is-visible > *:nth-child(3) { transition-delay: .25s; }
+.content.is-visible > *:nth-child(4) { transition-delay: .35s; }
+.content.is-visible > *:nth-child(5) { transition-delay: .45s; }
+.content.is-visible > *:nth-child(6) { transition-delay: .55s; }
+.content.is-visible > *:nth-child(7) { transition-delay: .65s; }
+
+/* THE SHORE */
+
+#shore {
+  min-height: 110vh;
+  align-items: flex-start;
+  padding-top: 16vh;
+  background: linear-gradient(
+    to bottom,
+    #91d9e5 0%,
+    #c3e9e7 23%,
+    #3db4c5 48%,
+    #087c9e 70%,
+    #087c9e 100%
+  );
+}
+
+#shore .content { max-width: 750px; width: 65%; }
+#shore h1 { color: white; }
+#shore p { color: #f1ffff; max-width: 470px; }
+
+.sun {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  background: #fff1b4;
+  border-radius: 50%;
+  top: 12%;
+  right: 17%;
+  box-shadow: 0 0 65px #fff5c5;
+}
+
+.horizon {
+  position: absolute;
+  width: 100%;
+  height: 90px;
+  top: 45%;
+  left: 0;
+  background: #27aabd;
+  opacity: .65;
+}
+
+.beach {
+  position: absolute;
+  bottom: -40px;
+  left: -5%;
+  width: 110%;
+  height: 190px;
+  background: #e9d19c;
+  border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+  transform: rotate(-2deg);
+}
+
+.scroll-note {
+  position: absolute;
+  bottom: 90px;
+  left: 12%;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: .8;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: .35; }
+  50% { opacity: .9; }
+}
+
+/* UNDERWATER STAGES */
+
+#stage1 { background: linear-gradient(#087c9e, #066b91); }
+#stage2 { background: linear-gradient(#066b91, #07577e); }
+#stage3 { background: linear-gradient(#07577e, #06496e); }
+#stage4 { background: linear-gradient(#06496e, #063c61); }
+#stage5 { background: linear-gradient(#063c61, #052f50); }
+#stage6 { background: linear-gradient(#052f50, #032641); }
+#stage7 { background: linear-gradient(#032641, #021d35); }
+#stage8 { background: linear-gradient(#021d35, #011526); }
+
+#ending {
+  background: linear-gradient(#011526, #000b17);
+  min-height: 120vh;
+  align-items: center;
+}
+
+/* THE SEABED */
+
+.seabed {
+  position: absolute;
+  bottom: -40px;
+  left: -5%;
+  width: 110%;
+  height: 150px;
+  background: linear-gradient(#8a7a5a, #4a4234);
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+  transform: rotate(1deg);
+}
+
+/* LIGHT RAYS */
+
+.light-ray {
+  position: absolute;
+  top: -20%;
+  width: 180px;
+  height: 120%;
+  background: linear-gradient(to bottom, rgba(255,255,255,.12), transparent);
+  transform: rotate(18deg);
+  filter: blur(25px);
+  pointer-events: none;
+}
+
+.ray1 { left: 15%; }
+.ray2 { left: 45%; opacity: .5; }
+.ray3 { left: 75%; opacity: .35; }
+
+/* THE DIVER
+   Fixed on the right, behind the research text.
+*/
+
+#diver-wrap {
+  position: fixed;
+  z-index: 2;
+  --diver-size: min(clamp(320px, 41vw, 540px), 85vh);
+  right: calc(7% + clamp(75px, 9.5vw, 118px) - var(--diver-size) / 2);
+  top: var(--diver-y);
+  width: var(--diver-size);
+  /* The drawing swims to the right, so -90deg stands it upright. */
+  transform: translateY(-50%) rotate(calc(var(--dive-angle) - 90deg));
+  transform-origin: center center;
+  pointer-events: none;
+  /* No delay on "top", so his feet stay planted while you scroll. */
+  transition: transform .2s ease-out;
+  /* Pale rim keeps the navy suit visible in deep water. */
+  filter:
+    drop-shadow(0 0 2px rgba(213,224,230,.8))
+    drop-shadow(0 12px 18px rgba(0,0,0,.25));
+}
+
+#diver-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+#diver-wrap.floating #diver-svg {
+  animation: underwater-float 4s ease-in-out infinite;
+}
+
+@keyframes underwater-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+
+/* BUBBLES */
+
+.bubble {
+  position: absolute;
+  bottom: -30px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 50%;
+  animation: rise 12s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0) scale(.7); opacity: 0; }
+  15% { opacity: .6; }
+  100% { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+}
+
+/* MARINE LIFE */
+
+.sea-life {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.fish {
+  font-size: 36px;
+  opacity: .75;
+  animation: fish-swim 18s linear infinite;
+}
+
+.fish.flip { transform: scaleX(-1); }
+
+@keyframes fish-swim {
+  0% { translate: 110vw 0; }
+  100% { translate: -120vw 0; }
+}
+
+.school {
+  position: absolute;
+  display: flex;
+  gap: 12px;
+  font-size: 25px;
+  opacity: .55;
+  animation: school-swim 28s linear infinite;
+  white-space: nowrap;
+}
+
+@keyframes school-swim {
+  from { translate: 110vw 0; }
+  to { translate: -400px 0; }
+}
+
+.jellyfish {
+  position: absolute;
+  font-size: 58px;
+  opacity: .75;
+  animation: jelly-drift 7s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(151,220,255,.3));
+}
+
+@keyframes jelly-drift {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-35px) rotate(5deg); }
+}
+
+.turtle {
+  position: absolute;
+  font-size: 54px;
+  opacity: .75;
+  animation: turtle-glide 22s linear infinite;
+}
+
+@keyframes turtle-glide {
+  from { translate: 110vw 0; }
+  to { translate: -300px 0; }
+}
+
+.ray {
+  position: absolute;
+  font-size: 65px;
+  opacity: .5;
+  animation: ray-glide 25s linear infinite;
+}
+
+@keyframes ray-glide {
+  from { translate: 110vw 0; }
+  to { translate: -300px 0; }
+}
+
+.octopus {
+  position: absolute;
+  font-size: 55px;
+  opacity: .8;
+  animation: jelly-drift 6s ease-in-out infinite;
+}
+
+.crab {
+  position: absolute;
+  font-size: 40px;
+  opacity: .85;
+}
+
+.seaweed {
+  position: absolute;
+  bottom: 0;
+  width: 12px;
+  height: 180px;
+  background: #176b66;
+  border-radius: 100% 0 100% 0;
+  transform-origin: bottom;
+  animation: sway 4s ease-in-out infinite alternate;
+  opacity: .8;
+}
+
+.seaweed::before,
+.seaweed::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 100px;
+  background: #207b70;
+  border-radius: 100% 0 100% 0;
+}
+
+.seaweed::before { transform: rotate(-30deg); left: -20px; top: 40px; }
+.seaweed::after { transform: rotate(35deg); right: -22px; top: 70px; }
+
+@keyframes sway {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(9deg); }
+}
+
+.coral {
+  position: absolute;
+  bottom: 0;
+  width: 100px;
+  height: 120px;
+  border-radius: 50% 50% 0 0;
+  background: #a65f72;
+  opacity: .8;
+}
+
+.coral::before,
+.coral::after {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 80px;
+  border-radius: 20px;
+  background: inherit;
+  bottom: 30px;
+}
+
+.coral::before { left: 10px; transform: rotate(-30deg); }
+.coral::after { right: 10px; transform: rotate(30deg); }
+
+.rock {
+  position: absolute;
+  bottom: 0;
+  width: 140px;
+  height: 70px;
+  border-radius: 50% 50% 0 0;
+  background: #17394b;
+  opacity: .8;
+}
+
+/* DEPTH GAUGE */
+
+#depth {
+  position: fixed;
+  z-index: 30;
+  left: 35px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.gauge {
+  position: relative;
+  width: 3px;
+  height: 240px;
+  background: rgba(255,255,255,.25);
+}
+
+#gaugefill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 0%;
+  background: white;
+  transition: height .2s linear;
+}
+
+.tick {
+  position: absolute;
+  width: 13px;
+  height: 2px;
+  left: -5px;
+  background: rgba(255,255,255,.7);
+}
+
+#depthvalue {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  writing-mode: vertical-rl;
+  color: white;
+  text-shadow: 0 2px 8px #00101a80;
+}
+
+/* ENDING */
+
+#ending .content { max-width: 750px; width: 62%; }
+
+#ending h2 {
+  font-size: clamp(40px, 7vw, 90px);
+}
+
+.final-line {
+  font-size: 20px;
+  font-style: italic;
+  line-height: 1.8;
+  max-width: 650px;
+}
+
+.footer-note {
+  margin-top: 65px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  opacity: .5;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  section {
+    padding: 100px 9%;
+    min-height: 100vh;
+  }
+
+  h1 { letter-spacing: -4px; }
+  h2 { letter-spacing: -2px; }
+
+  p { font-size: 15px; }
+
+  .content,
+  #shore .content,
+  #ending .content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Keep the diver out of the reading area on phones. */
+  #diver-wrap { display: none; }
+
+  #depth {
+    left: 12px;
+    gap: 10px;
+  }
+
+  .gauge { height: 170px; }
+  #depthvalue { font-size: .95rem; }
+
+  .scroll-note { left: 9%; }
+  .sun { width: 70px; height: 70px; }
+  .jellyfish { font-size: 40px; }
+  .turtle { font-size: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+  .content > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- THE SHORE -->
+
+<section id="shore">
+  <div class="sun"></div>
+  <div class="horizon"></div>
+  <div class="beach"></div>
+
+  <div class="content">
+    <div class="eyebrow">A research exploration · Aparri, Cagayan</div>
+    <h1>THE<br>DEEP.</h1>
+    <p>An exploration beneath the surface of Aparri's fishing community.</p>
+    <div class="small-note">Scroll to begin your descent ↓</div>
+  </div>
+
+  <div class="scroll-note">Begin the descent ↓</div>
+</section>
+
+<!-- STAGE 1 -->
+
+<section id="stage1">
+  <div class="light-ray ray1"></div>
+
+  <div class="content">
+    <div class="number">01 / THE FIRST DESCENT</div>
+    <div class="eyebrow">Clarify the problem</div>
+    <h2>Every story<br>has a starting point.</h2>
+
+    <p>It began with a conversation. My research partner shared what she had witnessed in the fishing community of Aparri, where fishermen struggled with financial difficulties and the realities of their livelihood.</p>
+
+    <p>Extreme heat sometimes forced them to stop fishing. Some had to rent boats because they did not own their own equipment. There were also concerns about the unusually poor aramang catch and the dredging project at the mouth of the Cagayan River.</p>
+
+    <p>What initially seemed like an ordinary research topic became an opportunity to understand a community whose struggles often go unseen.</p>
+
+    <div class="small-note">The beginning of our inquiry</div>
+  </div>
+
+  <div class="sea-life fish" style="top:22%;left:10%">🐠</div>
+  <div class="sea-life fish" style="top:67%;left:68%;animation-delay:-8s">🐟</div>
+  <div class="sea-life school" style="top:78%;animation-delay:-12s">🐟 🐠 🐟</div>
+</section>
+
+<!-- STAGE 2 -->
+
+<section id="stage2">
+  <div class="light-ray ray2"></div>
+
+  <div class="content">
+    <div class="number">02 / GOING FURTHER</div>
+    <div class="eyebrow">Review knowledge</div>
+    <h2>Before diving,<br>we looked around.</h2>
+
+    <p>We explored existing studies through Google Scholar to understand what researchers had already discovered about fishing communities.</p>
+
+    <p>Although related literature existed, we wanted to explore something closer to the lives of fishermen in Aparri: their traditions, culture, experiences, and everyday realities.</p>
+
+    <p>Research was not simply about finding what was already known. It was also about recognizing the stories that still needed to be heard.</p>
+
+    <div class="small-note">Looking beyond existing knowledge</div>
+  </div>
+
+  <div class="sea-life jellyfish" style="top:15%;right:12%">🪼</div>
+  <div class="sea-life fish" style="top:72%;left:5%;animation-delay:-5s">🐠</div>
+  <div class="sea-life school" style="top:35%;animation-delay:-15s">🐟 🐟 🐠 🐟</div>
+</section>
+
+<!-- STAGE 3 -->
+
+<section id="stage3">
+  <div class="content">
+    <div class="number">03 / DEFINING THE QUESTIONS</div>
+    <div class="eyebrow">Develop questions</div>
+    <h2>What were<br>we looking for?</h2>
+
+    <p>We developed research questions that would help us understand the fishermen and the challenges they encountered.</p>
+
+    <p>We considered their age, educational background, years of experience, and barangay. We also examined the challenges they faced and how these affected their traditions, economic conditions, culture, and local way of life.</p>
+
+    <p>Most importantly, we wanted to understand how they responded to these difficulties.</p>
+
+    <div class="small-note">Turning curiosity into questions</div>
+  </div>
+
+  <div class="seaweed" style="left:8%"></div>
+  <div class="seaweed" style="right:8%;height:130px"></div>
+  <div class="sea-life jellyfish" style="top:18%;right:12%;animation-delay:-3s">🪼</div>
+  <div class="sea-life fish" style="top:75%;left:5%;animation-delay:-9s">🐟</div>
+  <div class="sea-life fish" style="top:35%;right:5%;animation-delay:-4s">🐠</div>
+</section>
+
+<!-- STAGE 4 -->
+
+<section id="stage4">
+  <div class="content">
+    <div class="number">04 / PREPARING THE DIVE</div>
+    <div class="eyebrow">Choose the approach</div>
+    <h2>We had to<br>get closer.</h2>
+
+    <p>We used a qualitative and exploratory research approach, focusing on four barangays near the sea.</p>
+
+    <p>Our instruments included printed questionnaires and interviews. Before conducting the study, we prepared consent forms and sought permission from the respective barangay halls.</p>
+
+    <p>The barangay officials also helped gather fishermen who could participate in our research.</p>
+
+    <p>We were no longer just reading about the community. We were preparing to meet the people behind the stories.</p>
+
+    <div class="small-note">Preparing to enter the community</div>
+  </div>
+
+  <div class="sea-life school" style="top:18%;animation-delay:-8s">🐟 🐠 🐟 🐟</div>
+  <div class="sea-life jellyfish" style="top:60%;right:8%">🪼</div>
+  <div class="sea-life turtle" style="top:76%;animation-delay:-7s">🐢</div>
+  <div class="seaweed" style="left:4%;height:150px"></div>
+</section>
+
+<!-- STAGE 5 -->
+
+<section id="stage5">
+  <div class="content">
+    <div class="number">05 / INTO THE COMMUNITY</div>
+    <div class="eyebrow">Gather evidence</div>
+    <h2>Beyond the<br>questionnaire.</h2>
+
+    <p>At first, I was hesitant. Approaching people outside the classroom was unfamiliar, and speaking with respondents felt intimidating.</p>
+
+    <p>But the fishermen were often willing to share their experiences. We also respected those who preferred not to disclose personal matters.</p>
+
+    <p>One experience that stayed with me was hearing about a father who struggled to catch enough fish to provide for his family.</p>
+
+    <p>Our biggest difficulty was getting the attention of people in the barangays. Still, every conversation reminded us why we were there.</p>
+
+    <div class="small-note">Listening to stories beyond the shore</div>
+  </div>
+
+  <div class="sea-life jellyfish" style="top:14%;right:10%">🪼</div>
+  <div class="sea-life jellyfish" style="top:65%;left:6%;animation-delay:-3s">🪼</div>
+  <div class="sea-life school" style="top:36%;animation-delay:-18s">🐠 🐟 🐠 🐟 🐠</div>
+  <div class="sea-life turtle" style="top:78%;animation-delay:-12s">🐢</div>
+  <div class="seaweed" style="left:4%;height:150px"></div>
+</section>
+
+<!-- STAGE 6 -->
+
+<section id="stage6">
+  <div class="content">
+    <div class="number">06 / MAKING SENSE OF IT ALL</div>
+    <div class="eyebrow">Interpret findings</div>
+    <h2>The patterns<br>beneath the surface.</h2>
+
+    <p>As we examined the responses, several recurring concerns emerged: poor fish catch, extreme heat, the dredging project, and the financial burden of renting boats.</p>
+
+    <p>Some of these findings reflected what we had initially expected. Yet seeing them confirmed through the experiences of actual fishermen made the situation more difficult to ignore.</p>
+
+    <p>Their livelihood deserved more recognition. Their contributions were significant, but their struggles often felt overlooked.</p>
+
+    <div class="small-note">Finding meaning in the evidence</div>
+  </div>
+
+  <div class="coral" style="left:5%"></div>
+  <div class="rock" style="right:4%"></div>
+  <div class="sea-life ray" style="top:15%;right:10%">🦈</div>
+  <div class="sea-life school" style="top:45%;animation-delay:-5s">🐟 🐟 🐠 🐟 🐟</div>
+  <div class="sea-life octopus" style="top:68%;left:12%">🐙</div>
+  <div class="sea-life jellyfish" style="top:18%;left:70%">🪼</div>
+</section>
+
+<!-- STAGE 7 -->
+
+<section id="stage7">
+  <div class="content">
+    <div class="number">07 / BRINGING IT TO LIGHT</div>
+    <div class="eyebrow">Communicate findings</div>
+    <h2>Our work<br>finally surfaced.</h2>
+
+    <p>The research defense was our opportunity to present what we had learned and explain the experiences we had documented.</p>
+
+    <p>The panel provided comments and suggestions, along with commendations for our work. Because we knew our study thoroughly, my research partner and I felt confident presenting our findings.</p>
+
+    <p>We eventually received the recognition of <span class="highlight">Outstanding Paper</span> and <span class="highlight">Outstanding Presenter.</span></p>
+
+    <p>It was a rewarding moment after everything we had experienced throughout the process.</p>
+
+    <div class="small-note">A story finally brought into the open</div>
+  </div>
+
+  <div class="coral" style="right:5%;background:#8b657d"></div>
+  <div class="sea-life jellyfish" style="top:18%;right:12%">🪼</div>
+  <div class="sea-life turtle" style="top:70%;animation-delay:-5s">🐢</div>
+  <div class="sea-life school" style="top:35%;animation-delay:-12s">🐟 🐠 🐟 🐠</div>
+  <div class="sea-life ray" style="top:58%;left:5%">🦈</div>
+</section>
+
+<!-- STAGE 8 -->
+
+<section id="stage8">
+  <div class="content">
+    <div class="number">08 / THE DEEPEST POINT</div>
+    <div class="eyebrow">Re-examine</div>
+    <h2>What remained<br>after the dive?</h2>
+
+    <p>Looking back, I would make the research more specific and less vague. I would also include more respondents to gain a broader understanding of the community.</p>
+
+    <p>But beyond the academic requirements, this experience taught me something more meaningful.</p>
+
+    <p>I learned that a livelihood is more than an occupation. It carries traditions, culture, family responsibilities, and stories that deserve to be understood.</p>
+
+    <p>The experience reminded me that immersing ourselves in communities different from our own can widen the way we see the world.</p>
+
+    <div class="small-note">The lessons that stay with us</div>
+  </div>
+
+  <div class="rock" style="left:5%;width:200px;height:90px"></div>
+  <div class="rock" style="right:4%;width:160px;height:65px"></div>
+  <div class="sea-life jellyfish" style="top:12%;right:10%">🪼</div>
+  <div class="sea-life octopus" style="top:62%;left:10%">🐙</div>
+  <div class="sea-life crab" style="bottom:10%;right:18%">🦀</div>
+  <div class="sea-life turtle" style="top:30%;animation-delay:-15s">🐢</div>
+  <div class="sea-life school" style="top:75%;animation-delay:-10s">🐟 🐟 🐠 🐟 🐠</div>
+</section>
+
+<!-- THE OCEAN FLOOR -->
+
+<section id="ending">
+  <div class="seabed"></div>
+  <div class="rock" style="left:0;width:240px;height:90px"></div>
+  <div class="rock" style="right:0;width:260px;height:110px"></div>
+
+  <div class="seaweed" style="left:12%;height:150px"></div>
+  <div class="seaweed" style="right:15%;height:120px"></div>
+
+  <div class="coral" style="left:25%;background:#bd7185;height:90px"></div>
+  <div class="coral" style="right:25%;background:#bd7185;height:110px"></div>
+
+  <div class="sea-life crab" style="bottom:12%;left:35%">🦀</div>
+  <div class="sea-life octopus" style="bottom:13%;right:36%">🐙</div>
+  <div class="sea-life jellyfish" style="top:12%;left:15%">🪼</div>
+  <div class="sea-life fish" style="top:24%;right:12%;animation-delay:-7s">🐠</div>
+  <div class="sea-life turtle" style="top:15%;animation-delay:-13s">🐢</div>
+
+  <div class="content">
+    <div class="eyebrow">The end of the descent</div>
+    <h2>Not everything<br>is visible<br>from the shore.</h2>
+
+    <p class="final-line">
+      Some stories are never visible from the shore.
+      You have to be willing to dive deeper to
+      understand them.
+    </p>
+
+    <div class="footer-note">
+      THE DEEP · APARRI, CAGAYAN · 2024
+    </div>
+  </div>
+</section>
+
+<!-- THE SCUBA DIVER -->
+
+<div id="diver-wrap" aria-hidden="true">
+<svg id="diver-svg" viewBox="-20 -240 1240 1240" xmlns="http://www.w3.org/2000/svg">
+    <g id="sd-bubbles" fill="#8ED5E8"></g>
+    <g id="sd-diver" stroke-linejoin="round" stroke-linecap="round">
+    <g id="sd-far-leg" fill="none"><path class="limb" data-limb="far-leg" stroke="#263746" stroke-width="64"/><path class="limb" data-limb="far-leg" stroke="#193B50" stroke-width="52"/></g>
+    <g id="sd-far-fin" stroke="#263746" stroke-width="6">
+      <path d="M305 334 L218 322 L82 248 Q62 300 78 368 L218 384 L295 386 Z" fill="#F2A900"/>
+      <path d="M214 342 L100 292 M214 364 L96 340" fill="none" stroke-width="7"/>
+      <rect x="268" y="330" width="26" height="58" rx="8" fill="#263746" transform="rotate(10 281 359)"/>
+    </g>
+    <g id="sd-far-arm" fill="none"><path class="limb" data-limb="far-arm" stroke="#263746" stroke-width="60"/><path class="limb" data-limb="far-arm" stroke="#193B50" stroke-width="48"/></g>
+    <g id="sd-far-glove" fill="#F2A900" stroke="#263746" stroke-width="6">
+      <path d="M990 292 L1034 262 Q1060 244 1092 236 Q1112 236 1100 252 L1074 270 L1096 272 Q1106 288 1084 296 L1044 312 L1018 336 Z"/>
+      <path d="M987 289 L1021 340" fill="none" stroke-width="14"/>
+    </g>
+    <g id="sd-tank" transform="rotate(-8 590 290)" stroke="#263746" stroke-width="6">
+      <rect x="696" y="272" width="34" height="36" rx="6" fill="#D5E0E6"/>
+      <rect x="722" y="262" width="20" height="56" rx="8" fill="#263746"/>
+      <rect x="452" y="248" width="256" height="86" rx="40" fill="#AEBBC5"/>
+      <path d="M490 262 H672" stroke="#D5E0E6" stroke-width="15" fill="none"/>
+      <rect x="506" y="248" width="28" height="86" fill="#D5E0E6"/>
+      <rect x="636" y="248" width="28" height="86" fill="#D5E0E6"/>
+    </g>
+    <g id="sd-near-leg" fill="none"><path class="limb" data-limb="near-leg" stroke="#263746" stroke-width="72"/><path class="limb" data-limb="near-leg" stroke="#193B50" stroke-width="60"/></g>
+    <g id="sd-near-fin" stroke="#263746" stroke-width="6">
+      <path d="M312 472 L228 494 L82 486 Q88 560 130 618 L258 556 L338 530 Z" fill="#F2A900"/>
+      <path d="M236 514 L110 524 M242 536 L128 576" fill="none" stroke-width="7"/>
+      <rect x="296" y="470" width="28" height="66" rx="8" fill="#263746" transform="rotate(-18 310 503)"/>
+    </g>
+    <path id="sd-torso" d="M522 376 Q560 332 650 322 L752 306 Q806 308 820 354 Q824 410 772 432 L650 446 Q570 452 530 434 Q506 408 522 376 Z"
+          fill="#193B50" stroke="#263746" stroke-width="6"/>
+    <g id="sd-bcd" stroke="#263746" stroke-width="6">
+      <path d="M624 328 L750 308 Q782 310 790 340 L778 420 Q770 436 748 436 L642 446 Q616 442 614 416 L610 356 Q610 334 624 328 Z" fill="#F2A900"/>
+      <path d="M612 400 L784 384" fill="none" stroke-width="20"/>
+      <path d="M668 322 L690 442" fill="none" stroke-width="16"/>
+      <rect x="718" y="376" width="34" height="28" rx="6" fill="#DCE5E9" transform="rotate(-5 735 390)"/>
+    </g>
+    <g id="sd-headRig">
+    <g id="sd-head" stroke="#263746" stroke-width="6">
+      <path d="M778 330 L842 330 L848 394 L796 400 Z" fill="#E9B995"/>
+      <circle cx="858" cy="288" r="88" fill="#193B50"/>
+      <path d="M850 256 Q896 232 938 266 L944 320 Q940 368 892 374 Q850 372 842 330 Z" fill="#E9B995"/>
+    </g>
+    <g id="sd-mask" stroke="#263746">
+      <path d="M772 280 L848 286" fill="none" stroke-width="18"/>
+      <rect x="842" y="248" width="122" height="76" rx="30" fill="#DCE5E9" stroke-width="7"/>
+      <rect x="856" y="260" width="96" height="52" rx="22" fill="#8ED5E8" stroke-width="5"/>
+      <path d="M876 302 L906 270 M896 304 L912 288" fill="none" stroke="#DCE5E9" stroke-width="7"/>
+    </g>
+    </g>
+    <path id="sd-hoseA" fill="none" stroke="#263746" stroke-width="18"/><path id="sd-hoseB" fill="none" stroke="#AEBBC5" stroke-width="7"/>
+    <g id="sd-regRig">
+      <circle cx="912" cy="345" r="25" fill="#DCE5E9" stroke="#263746" stroke-width="6"/>
+      <circle cx="912" cy="345" r="9" fill="#AEBBC5"/>
+    </g>
+    <g id="sd-near-arm" fill="none"><path class="limb" data-limb="near-arm" stroke="#263746" stroke-width="68"/><path class="limb" data-limb="near-arm" stroke="#193B50" stroke-width="56"/></g>
+    <g id="sd-near-glove" fill="#F2A900" stroke="#263746" stroke-width="6">
+      <path d="M711 558 L762 531 L782 566 Q806 578 804 598 Q792 608 774 592 L778 622 Q766 642 744 630 Q722 616 718 586 Z"/>
+      <path d="M708 560 L765 529" fill="none" stroke-width="15"/>
+    </g>
+    </g>
+</svg>
+</div>
+
+<!-- DEPTH GAUGE -->
+
+<div id="depth">
+  <div class="gauge">
+    <div id="gaugefill"></div>
+    <div class="tick" style="top:0%"></div>
+    <div class="tick" style="top:25%"></div>
+    <div class="tick" style="top:50%"></div>
+    <div class="tick" style="top:75%"></div>
+    <div class="tick" style="top:100%"></div>
+  </div>
+  <div id="depthvalue">0000 FT</div>
+</div>
+
+<script>
+/* TEXT REVEAL */
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("is-visible");
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll(".content").forEach(content => {
+  content.classList.add("reveal-ready");
+  revealObserver.observe(content);
+});
+
+/* SCROLL-BASED DIVER JOURNEY */
+
+const FEET = 0.34;
+
+const diver = document.getElementById("diver-wrap");
+const depthValue = document.getElementById("depthvalue");
+const gaugeFill = document.getElementById("gaugefill");
+
+const clamp = (value, min, max) =>
+  Math.min(Math.max(value, min), max);
+
+const smoothStep = value => {
+  const t = clamp(value, 0, 1);
+  return t * t * (3 - 2 * t);
+};
+
+function updateJourney() {
+  const scrollableHeight =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const progress = scrollableHeight > 0
+    ? clamp(window.scrollY / scrollableHeight, 0, 1)
+    : 0;
+
+  /* DEPTH GAUGE */
+
+  const depth = Math.round(progress * 4500);
+
+  depthValue.textContent =
+    String(depth).padStart(4, "0") + " FT";
+
+  gaugeFill.style.height = (progress * 100) + "%";
+
+  /* DIVER MOVEMENT
+     stand on sand -> get ready -> dive head-first -> swim down -> land and stand */
+
+  const view = window.innerHeight;
+  const size = diver.offsetWidth;
+  const feet = size * FEET;                /* from the diver's centre to his soles */
+  const y = window.scrollY;
+  const readyEnd = view * 0.15;            /* still on the sand */
+  const diveEnd = view * 1.1;
+  const landStart = scrollableHeight - view;
+
+  const sand = document.getElementById("shore").offsetHeight - 125;
+  const seabed = view - 70;
+  const middle = view * 0.5;
+
+  let angle = 0;                           /* 0 = upright, 180 = head-first */
+  let top;
+  let stand = 1;                           /* 1 = standing pose, 0 = swimming pose */
+  let ready = 0;                           /* crouch before the dive */
+
+  if (y <= readyEnd) {
+    ready = smoothStep((y - view * 0.04) / (view * 0.11));
+    top = sand - y - feet;
+
+  } else if (y < diveEnd) {
+    const t = (y - readyEnd) / (diveEnd - readyEnd);
+    const d = smoothStep(t);
+    const from = sand - readyEnd - feet;
+    angle = d * 180;
+    stand = 1 - smoothStep(t * 1.7);
+    ready = 1 - smoothStep(t * 3);
+    top = from + (middle - from) * d - Math.sin(Math.PI * t) * view * 0.16;  /* the jump */
+
+  } else if (y < landStart) {
+    angle = 180;
+    stand = 0;
+    top = middle + Math.sin(progress * 18) * view * 0.02;
+
+  } else {
+    const t = clamp((y - landStart) / view, 0, 1);
+    const from = middle + Math.sin(progress * 18) * view * 0.02;
+    angle = 180 * (1 - smoothStep(t * 1.25));
+    stand = smoothStep((t - 0.35) / 0.65);
+    top = from + (seabed - feet - from) * smoothStep(t);
+  }
+
+  diver.classList.toggle("underwater", y > view * 0.6);
+  diver.classList.toggle("floating", stand === 0);
+  diver.dataset.stand = stand;
+  diver.dataset.ready = ready;
+  diver.style.setProperty("--dive-angle", angle + "deg");
+  diver.style.setProperty("--diver-y", top + "px");
+}
+
+window.addEventListener("scroll", updateJourney, { passive: true });
+window.addEventListener("resize", updateJourney);
+updateJourney();
+
+/* GENERATE UNDERWATER BUBBLES */
+
+function createBubbles() {
+  const underwaterSections = document.querySelectorAll(
+    "#stage1, #stage2, #stage3, #stage4, #stage5, #stage6, #stage7, #stage8, #ending"
+  );
+
+  underwaterSections.forEach((section, sectionIndex) => {
+    const bubbleCount = 9 + sectionIndex * 3;
+
+    for (let i = 0; i < bubbleCount; i++) {
+      const bubble = document.createElement("div");
+
+      bubble.className = "bubble";
+      bubble.style.left = Math.random() * 100 + "%";
+      bubble.style.animationDelay = Math.random() * 12 + "s";
+      bubble.style.animationDuration = (8 + Math.random() * 9) + "s";
+      bubble.style.width = (5 + Math.random() * 9) + "px";
+      bubble.style.height = bubble.style.width;
+
+      section.appendChild(bubble);
+    }
+  });
+}
+
+createBubbles();
+</script>
+
+<script>
+/* ANIMATED DIVER RIG
+   Control it from the browser console, for example:
+     scuba.run("wave")           scuba.run("front knee 40")
+     scuba.run("stop")           scuba.run("auto")
+*/
+(() => {
+// ---- Joints you can control (degrees, positive = clockwise) ----
+const JOINTS = {
+  'body':          ['Body tilt', -45, 45],
+  'head':          ['Head', -30, 30],
+  'front shoulder':['Front shoulder', -120, 120],
+  'front elbow':   ['Front elbow', -100, 100],
+  'front hand':    ['Front hand', -60, 60],
+  'back shoulder': ['Back shoulder', -90, 90],
+  'back elbow':    ['Back elbow', -100, 100],
+  'back hand':     ['Back hand', -60, 60],
+  'front hip':     ['Front hip', -45, 45],
+  'front knee':    ['Front knee', -70, 70],
+  'front fin':     ['Front fin', -45, 45],
+  'back hip':      ['Back hip', -45, 45],
+  'back knee':     ['Back knee', -70, 70],
+  'back fin':      ['Back fin', -45, 45]
+};
+
+// Each limb: three pivot points, the three joints that bend it, and its glove or fin.
+const LIMBS = {
+  'near-arm': {pts:[[736,368],[690,468],[738,556]], joints:['front shoulder','front elbow','front hand'], end:'near-glove'},
+  'far-arm':  {pts:[[755,380],[878,392],[1008,306]], joints:['back shoulder','back elbow','back hand'], end:'far-glove'},
+  'near-leg': {pts:[[566,416],[446,462],[322,502]], joints:['front hip','front knee','front fin'], end:'near-fin'},
+  'far-leg':  {pts:[[560,400],[430,392],[292,358]], joints:['back hip','back knee','back fin'], end:'far-fin'}
+};
+
+// ---- Animations: offsets added on top of your own pose ----
+const wave = Math.sin;
+const kick = t => ({
+  'front hip':  12*wave(t*5),   'front knee': 10*wave(t*5-1), 'front fin': 12*wave(t*5-2),
+  'back hip':  -12*wave(t*5),   'back knee': -10*wave(t*5-1), 'back fin': -12*wave(t*5-2)
+});
+const ANIMS = {
+  kick,
+  swim: t => ({...kick(t), 'body':2*wave(t*2.5), 'head':3*wave(t*2.5-1),
+               'front shoulder':18*wave(t*2.5), 'front elbow':14*wave(t*2.5-1),
+               'back shoulder':8*wave(t*2.5+2), 'back elbow':8*wave(t*2.5+1)}),
+  wave: t => ({'back shoulder':-30, 'back elbow':-20+22*wave(t*8), 'back hand':20*wave(t*8-1)}),
+  float: t => ({'body':3*wave(t), 'front shoulder':5*wave(t*1.3), 'back shoulder':4*wave(t*1.1),
+                'front knee':5*wave(t*1.2), 'back knee':-5*wave(t*1.2)})
+};
+
+const pose = {}, now = {};
+for (const j in JOINTS) pose[j] = now[j] = 0;
+/* Straight legs, fins flat on the floor, arms by his sides */
+const STAND = {
+  'front hip':21, 'front knee':-3, 'front fin':-90,
+  'back hip':-3, 'back knee':-10, 'back fin':-85,
+  'head':85, 'front shoulder':55, 'front elbow':48,
+  'back shoulder':160, 'back elbow':30
+};
+/* Added on top while he gets ready to jump */
+const READY = {
+  'body':14, 'head':-8, 'front hip':-18, 'front knee':32, 'front fin':-14,
+  'back hip':-18, 'back knee':32, 'back fin':-14, 'front shoulder':-30, 'back shoulder':-30
+};
+let anim = 'float', bubblesOn = true, clock = 0, manual = false;
+const $ = id => document.getElementById('sd-' + id);
+
+function turn([x,y], [cx,cy], deg){
+  const r = deg*Math.PI/180, c = Math.cos(r), s = Math.sin(r);
+  return [cx+(x-cx)*c-(y-cy)*s, cy+(x-cx)*s+(y-cy)*c];
+}
+
+function draw(angle){
+  for (const [name, L] of Object.entries(LIMBS)){
+    const [a,b,c] = L.pts, [j1,j2,j3] = L.joints.map(j => angle[j]);
+    const b2 = turn(b, a, j1);
+    const c2 = turn([b2[0]+c[0]-b[0], b2[1]+c[1]-b[1]], b2, j1+j2);
+    document.querySelectorAll(`#diver-svg [data-limb="${name}"]`)
+      .forEach(p => p.setAttribute('d', `M${a} L${b2} L${c2}`));
+    $(L.end).setAttribute('transform',
+      `translate(${c2[0]-c[0]} ${c2[1]-c[1]}) rotate(${j1+j2+j3} ${c[0]} ${c[1]})`);
+  }
+  const neck = [810,362], h = `rotate(${angle.head} ${neck})`;
+  $('headRig').setAttribute('transform', h);
+  $('regRig').setAttribute('transform', h);
+  const p = turn([896,352], neck, angle.head), q = turn([856,386], neck, angle.head);
+  const hose = `M734 270 C760 220 786 292 796 332 C808 384 ${q} ${p}`;
+  $('hoseA').setAttribute('d', hose);
+  $('hoseB').setAttribute('d', hose);
+  $('diver').setAttribute('transform', `rotate(${angle.body} 650 390)`);
+}
+
+function setJoint(name, value){
+  const [, min, max] = JOINTS[name];
+  pose[name] = Math.min(max, Math.max(min, value));
+}
+function play(name){ anim = name; clock = 0; }
+
+function run(text){
+  const t = text.toLowerCase().trim().replace(/\s+/g, ' ');
+  if (t === 'auto') { manual = false; for (const j in JOINTS) pose[j] = 0; return 'Following the scroll again.'; }
+  if (Object.hasOwn(ANIMS, t)) { manual = true; play(t); return `Playing ${t}.`; }
+  if (t === 'stop') { manual = true; play(null); return 'Animation stopped.'; }
+  if (t === 'reset') { manual = true; play(null); for (const j in JOINTS) pose[j] = 0; return 'Pose reset.'; }
+  if (t === 'bubbles') { bubblesOn = !bubblesOn; return `Bubbles ${bubblesOn ? 'on' : 'off'}.`; }
+  const m = t.match(/^(.+?) (-?\d+(\.\d+)?)$/);
+  if (m && Object.hasOwn(JOINTS, m[1])) { setJoint(m[1], +m[2]); return `${m[1]} set to ${pose[m[1]]}`; }
+  return 'Commands: swim, kick, wave, float, stop, reset, auto, bubbles, or a joint plus degrees: ' + Object.keys(JOINTS).join(', ');
+}
+window.scuba = { run };
+
+/* Bubbles always rise toward the top of the screen, however the diver is turned. */
+const wrap = document.getElementById('diver-wrap');
+const bubbles = [];
+let nextBubble = 0;
+function updateBubbles(dt, angle){
+  if (bubblesOn && wrap.classList.contains('underwater') && (nextBubble -= dt) <= 0){
+    nextBubble = .25 + Math.random() * .4;
+    const p = turn(turn([940,330], [810,362], angle.head), [650,390], angle.body);
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    el.setAttribute('r', 6 + Math.random() * 14);
+    $('bubbles').append(el);
+    bubbles.push({el, x:p[0], y:p[1], age:0});
+  }
+  const m = new DOMMatrix(getComputedStyle(wrap).transform);
+  const r = Math.atan2(m.b, m.a), upX = -Math.sin(r), upY = -Math.cos(r);
+  for (let i = bubbles.length - 1; i >= 0; i--){
+    const b = bubbles[i];
+    b.age += dt; b.x += upX * 130 * dt; b.y += upY * 130 * dt;
+    const sway = 10 * Math.sin(b.age * 4);
+    b.el.setAttribute('cx', b.x - upY * sway);
+    b.el.setAttribute('cy', b.y + upX * sway);
+    b.el.setAttribute('opacity', Math.max(0, 1 - b.age / 3));
+    if (b.age > 3){ b.el.remove(); bubbles.splice(i, 1); }
+  }
+}
+
+const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+let waveTime = 0, waveAmount = 0;
+const smoothArm = v => { const t = Math.min(1, Math.max(0, v)); return t * t * (3 - 2 * t); };
+let last = performance.now();
+function frame(time){
+  const dt = Math.min(.05, Math.max(0, (time - last) / 1000)); last = time; clock += dt;
+
+  /* Without a command, he holds still when standing and swims otherwise. */
+  if (!manual && anim !== 'swim') play('swim');
+  const stand = +wrap.dataset.stand || 0, ready = +wrap.dataset.ready || 0;
+  const offset = anim && !still.matches ? ANIMS[anim](clock) : {};
+  const moving = manual ? 1 : 1 - stand;
+  const angle = {};
+  for (const j in JOINTS){
+    const target = pose[j] + (offset[j] || 0) * moving;
+    now[j] += (target - now[j]) * Math.min(1, dt * 12);
+    angle[j] = now[j] + (STAND[j] || 0) * stand + (READY[j] || 0) * ready;
+  }
+
+  /* Standing still: raise the front arm and wave for 3s, rest for 2s, repeat. */
+  const standing = stand > .99 && ready < .01 && !manual && !still.matches;
+  waveTime = standing ? waveTime + dt : 0;
+  const cycle = waveTime % 5;
+  const lift = smoothArm(Math.min(cycle / .6, (3 - cycle) / .6));
+  waveAmount += ((standing ? lift : 0) - waveAmount) * Math.min(1, dt * 12);
+  const swing = Math.sin(waveTime * 9);
+  angle['front shoulder'] += (-18 - angle['front shoulder']) * waveAmount;
+  angle['front elbow'] += (-24 + 18 * swing - angle['front elbow']) * waveAmount;
+  angle['front hand'] += 14 * Math.sin(waveTime * 9 - 1) * waveAmount;
+  draw(angle);
+  if (!still.matches) updateBubbles(dt, angle);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>
